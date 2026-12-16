@@ -108,37 +108,46 @@ if (secure("koszyk")) {
 }
 if (Number.isFinite(offer.cena) && offer.cena > 0) {
   const price = offer.cena.toLocaleString("pl-PL", {style: "currency", currency: "PLN"});
-  all(".price").forEach(element => { element.textContent = price; });
+  all(".price, [data-price]").forEach(element => { element.textContent = price; });
+}
+if (filled("dostawa")) {
+  all("[data-delivery]").forEach(element => { element.textContent = offer.dostawa; });
 }
 
-const documents = ["regulamin", "prywatnosc", "konsument"];
 const email = filled("kontakt") ? offer.kontakt.trim() : "";
 if (/^[^\s@?&#:]+@[^\s@?&#:]+\.[^\s@?&#:]+$/.test(email)) {
-  const link = pick("#email");
-  link.textContent = email;
-  link.href = "mailto:" + email;
-  link.hidden = false;
-  pick('[data-field="kontakt"]').remove();
+  all("[data-email]").forEach(link => {
+    link.textContent = email;
+    link.href = "mailto:" + email;
+  });
 }
-all("[data-field]").forEach(button => {
+if (filled("sprzedawca")) {
+  const seller = pick('[data-field="sprzedawca"]');
+  seller.hidden = false;
+  seller.addEventListener("click", () => message(seller.textContent, offer.sprzedawca));
+}
+
+// Adres zatwierdzonego dokumentu zastępuje odpowiedni skrót w stopce.
+const documents = {
+  regulamin: "Regulamin sklepu",
+  prywatnosc: "Polityka prywatności",
+  konsument: "Prawa konsumenta"
+};
+all(".legal [aria-controls]").forEach(button => {
   const key = button.dataset.field;
-  const documentLink = documents.includes(key);
-  if (documentLink && secure(key)) {
+  if (secure(key)) {
     const link = document.createElement("a");
     link.href = offer[key];
-    link.textContent = button.textContent;
+    link.textContent = documents[key];
     button.replaceWith(link);
-  } else if (!documentLink && filled(key)) {
-    button.hidden = false;
-    button.addEventListener("click", () => message(button.textContent, offer[key]));
+  } else {
+    const dialog = document.getElementById(button.getAttribute("aria-controls"));
+    button.addEventListener("click", () => {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
   }
 });
-pick(".legal").hidden = !pick(".legal :not([hidden])");
-
-if (filled("dostawa")) {
-  pick("#delivery p").textContent = offer.dostawa;
-  pick("#delivery").hidden = false;
-}
 
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(entries => {

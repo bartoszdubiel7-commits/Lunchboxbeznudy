@@ -6,6 +6,18 @@
   <title>Lunchbox bez nudy – e-book o planowaniu posiłków i zakupów</title>
   <meta name="description" content="Zaplanuj posiłki do pracy i dla domowników. W e-booku znajdziesz 30 pomysłów na lunchboxy, 7 kart pracy, przykładowe zakupy i plan wdrożenia na 4 tygodnie.">
   <meta name="theme-color" content="#103f33">
+  <link rel="canonical" href="https://lunchboxbeznudy.com/">
+  <meta property="og:url" content="https://lunchboxbeznudy.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Lunchbox bez nudy – e-book PDF">
+  <meta property="og:description" content="Zaplanuj posiłki na 3–5 dni. Poznaj 18 przepisów, 12 dodatkowych pomysłów na lunch i 7 kart pracy do planowania posiłków i zakupów.">
+  <meta property="og:image" content="https://lunchboxbeznudy.com/img/lunchbox-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="E-book PDF „Lunchbox bez nudy” obok pudełka z sałatką, pomidorkami i ogórkiem.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/logo.svg">
   <link rel="preload" as="image" href="img/stol.webp">
   <link rel="preload" as="font" href="fonts/dm-sans-latin-wght-normal.woff2" crossorigin>
@@ -179,7 +191,7 @@
       </ul>
       <div class="price">32,99 zł</div>
       <a class="primary btn" id="checkout" data-buy target="_self"><svg><use href="img/symbols.svg#bag"/></svg>Kup teraz<svg><use href="img/symbols.svg#arrow"/></svg></a>
-      <p>Zakup i płatność odbywają się w serwisie Naffy.</p>
+      <p data-delivery></p>
     </div>
   </section>
   <section id="faq" class="wrap section reveal">
@@ -191,24 +203,74 @@
     <details><summary>W jakim formacie otrzymam produkt?</summary><p>To jeden cyfrowy plik PDF w języku polskim. Ma 68 stron w formacie A4, w tym karty pracy, które możesz wydrukować. Oferta nie obejmuje drukowanej książki.</p></details>
     <details><summary>Czy mogę czytać e-book na telefonie?</summary><p>Tak, na telefonie, tablecie lub komputerze. Wystarczy przeglądarka albo aplikacja obsługująca pliki PDF. Na mniejszym ekranie możesz powiększyć tekst i tabele.</p></details>
     <details><summary>Jak kupić e-book?</summary><p>Kliknij „Kup teraz”, aby przejść na stronę „Lunchbox bez nudy” w serwisie Naffy. Tam sprawdzisz szczegóły oferty i dokończysz zakup.</p></details>
-    <details id="delivery" hidden><summary>Jak otrzymam e-book po zakupie?</summary><p></p></details>
+    <details id="delivery"><summary>Jak otrzymam e-book po zakupie?</summary><p data-delivery></p></details>
+    <details id="pomoc"><summary>Co zrobić, jeśli e-mail z e-bookiem nie dotarł?</summary><p>Sprawdź foldery Spam i Oferty oraz adres e-mail podany przy zakupie. Jeśli nadal nie widzisz wiadomości, napisz na <a data-email></a>. Podaj datę zakupu i numer zamówienia, jeśli go masz. Nie wysyłaj danych karty ani haseł.</p></details>
   </section>
 </main>
 <footer>
   <div class="wrap">
     <div class="store-contact">
       <a class="brand" href="#start"><img src="img/logo.svg" alt="" width="44" height="43">Lunchbox <i>bez nudy</i></a>
-      <a id="email" hidden></a>
+      <a id="email" data-email></a>
     </div>
-    <div class="legal" hidden>
+    <div class="legal">
       <button hidden data-field="sprzedawca">Dane sprzedawcy</button>
-      <button hidden data-field="kontakt">Kontakt</button>
-      <button hidden data-field="regulamin">Regulamin sklepu</button>
-      <button hidden data-field="prywatnosc">Polityka prywatności</button>
-      <button hidden data-field="konsument">Prawa konsumenta</button>
+      <button data-field="regulamin" aria-haspopup="dialog" aria-controls="zasady">Zasady zakupu</button>
+      <button data-field="prywatnosc" aria-haspopup="dialog" aria-controls="dane">Prywatność</button>
+      <button data-field="konsument" aria-haspopup="dialog" aria-controls="prawa">Reklamacje i odstąpienie</button>
     </div>
   </div>
 </footer>
+<dialog class="policy" id="zasady" aria-labelledby="zasady-title">
+  <div class="policy-head">
+    <h2 id="zasady-title">Zasady zakupu</h2>
+    <button class="close" aria-label="Zamknij">×</button>
+  </div>
+  <div class="policy-body">
+    <h3>Co kupujesz?</h3>
+    <p>„Lunchbox bez nudy” to e-book w języku polskim. Za <strong data-price></strong> otrzymujesz jeden plik PDF zawierający 68 stron w formacie A4, w tym 7 kart pracy. To produkt cyfrowy bez przesyłki pocztowej.</p>
+    <h3>Zamówienie i płatność</h3>
+    <p>Przycisk „Kup teraz” otwiera ofertę w serwisie Naffy. Samo kliknięcie nie powoduje naliczenia opłaty. Przed potwierdzeniem zamówienia sprawdź cenę końcową, dane sprzedawcy, warunki zakupu oraz wpisany adres e-mail.</p>
+    <h3>Dostawa e-booka</h3>
+    <p data-delivery></p>
+    <p>Do odbioru potrzebujesz dostępu do internetu i poczty e-mail. Plik otworzysz w przeglądarce lub aplikacji obsługującej PDF na telefonie, tablecie albo komputerze.</p>
+    <h3>Potrzebujesz pomocy?</h3>
+    <p>W sprawie zamówienia napisz na <a data-email></a>.</p>
+  </div>
+</dialog>
+<dialog class="policy" id="dane" aria-labelledby="dane-title">
+  <div class="policy-head">
+    <h2 id="dane-title">Prywatność</h2>
+    <button class="close" aria-label="Zamknij">×</button>
+  </div>
+  <div class="policy-body">
+    <h3>Przeglądanie strony</h3>
+    <p>Gdy otwierasz stronę, przeglądarka przekazuje serwerowi m.in. adres IP i informacje o żądanym pliku. Dostawca hostingu może zapisywać dane techniczne w dziennikach serwera, aby zapewnić działanie i bezpieczeństwo strony.</p>
+    <p>Zdjęcia, czcionki i podgląd e-booka są pobierane z tej samej strony. Jej kod nie ustawia reklamowych ani analitycznych plików cookies.</p>
+    <h3>Przejście do Naffy</h3>
+    <p>Po kliknięciu „Kup teraz” otwierasz zewnętrzny serwis Naffy. Dane potrzebne do zamówienia i płatności podajesz w procesie zakupu poza tą stroną. Zanim je podasz, zapoznaj się z informacjami o prywatności w serwisie Naffy.</p>
+    <h3>Kontakt i Twoje prawa</h3>
+    <p>Gdy piszesz do nas, korzystamy z Twojego adresu e-mail i treści wiadomości, żeby odpowiedzieć lub pomóc w sprawie zamówienia. Podaj tylko informacje potrzebne do rozwiązania sprawy.</p>
+    <p>Możesz poprosić o dostęp do danych lub ich sprostowanie. W przypadkach określonych w RODO możesz też żądać usunięcia, ograniczenia przetwarzania lub przeniesienia danych oraz wnieść sprzeciw. W sprawach prywatności napisz na <a data-email></a>. Masz prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.</p>
+  </div>
+</dialog>
+<dialog class="policy" id="prawa" aria-labelledby="prawa-title">
+  <div class="policy-head">
+    <h2 id="prawa-title">Reklamacje i odstąpienie</h2>
+    <button class="close" aria-label="Zamknij">×</button>
+  </div>
+  <div class="policy-body">
+    <h3>Problem z dostawą lub plikiem</h3>
+    <p>Jeśli wiadomość nie dotarła, plik się nie otwiera lub jego zawartość różni się od opisu, napisz na <a data-email></a>. Opisz problem i oczekiwane rozwiązanie. W odszukaniu zakupu pomoże data lub numer zamówienia.</p>
+    <p>Jeśli sprzedawca nie dostarczył e-booka, możesz wezwać go do dostarczenia. Jeżeli mimo wezwania nie dostarczy pliku niezwłocznie lub w dodatkowym, uzgodnionym terminie, jako konsument możesz odstąpić od umowy. W przypadkach określonych ustawą wcześniejsze wezwanie nie jest wymagane.</p>
+    <h3>Reklamacja treści cyfrowej</h3>
+    <p>Gdy treść jest niezgodna z umową, konsument może żądać od sprzedawcy doprowadzenia jej do zgodności. W przypadkach przewidzianych ustawą może też żądać obniżenia ceny lub odstąpić od umowy. Co do zasady sprzedawca ma 14 dni na odpowiedź na reklamację konsumenta.</p>
+    <h3>Odstąpienie od zakupu na odległość</h3>
+    <p>Co do zasady konsument ma 14 dni od zawarcia umowy o dostarczenie treści cyfrowej na odstąpienie bez podawania przyczyny. Wystarczy przekazać sprzedawcy jednoznaczne oświadczenie pozwalające ustalić, o który zakup chodzi.</p>
+    <p>Przy odpłatnym PDF-ie prawo to może wygasnąć po spełnieniu świadczenia, jeśli konsument wcześniej wyraźnie zgodził się na rozpoczęcie dostarczania przed upływem terminu, został poinformowany o utracie prawa i przyjął to do wiadomości, a sprzedawca przekazał wymagane potwierdzenie na trwałym nośniku.</p>
+    <p>Utrata prawa do odstąpienia bez podania przyczyny nie pozbawia prawa do reklamacji.</p>
+  </div>
+</dialog>
 <dialog id="info" aria-labelledby="info-title">
   <button class="close" aria-label="Zamknij">×</button>
   <h2 id="info-title"></h2><p></p>
