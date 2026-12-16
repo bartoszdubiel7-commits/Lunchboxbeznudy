@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4.5 7.5h15l1.2 12a2 2 0 0 1-2 2.2H5.3a2 2 0 0 1-2-2.2zM8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="box" viewBox="0 0 56 56">
+<path d="M6 22h44l-3 22q-.5 4-5 4H14q-4 0-5-4zM10 15h36q6 0 6 7H4q0-7 6-7ZM22 15v-3q0-4 4-4h4q4 0 4 4v3M5 22v6h4m42-6v6h-4"/>
+<path d="M28 42v-6q1-8 9-8 0 8-9 8Zm0 2v-5q-1-8-9-8 0 8 9 8Z"/>
+</symbol>
+<symbol id="chapters" viewBox="0 0 56 56">
+<path d="M28 15Q21 9 7 10v32q14-1 21 5 7-6 21-5V10q-14-1-21 5v32M7 15l-4 .2V47q12-1.6 25 2 12-3.6 25-2V15.2l-4-.2"/>
+<path d="M13 18q6 0 10 2m-10 5q6 0 10 2m-10 5q6 0 10 2m10-14q4-2 10-2m-10 9q4-2 10-2m-10 9q4-2 10-2"/>
+</symbol>
+<symbol id="cards" viewBox="0 0 56 56">
+<path d="M19 10h-6q-4 0-4 4v33q0 4 4 4h27q4 0 4-4v-8m0-16v-9q0-4-4-4h-6M19 8h4a4 4 0 0 1 8 0h3v7H19ZM16 23l2 2 4-5m5 3h9m-20 8 2 2 4-5m-6 12 2 2 4-5"/>
+<path d="m28 39 19-19 4 4-19 19-6 2zM43 24l4 4"/>
+</symbol>
+<symbol id="calendar" viewBox="0 0 56 56">
+<rect x="6" y="11" width="44" height="38" rx="5"/><path d="M6 21h44M16 6v10M40 6v10m-12-10v10M15 29h3m8 0h3m8 0h3M15 39h3m7-1 3 3 8-8"/>
+</symbol>
+<symbol id="clock" viewBox="0 0 48 48">
+  <circle cx="24" cy="27" r="17"/>
+  <path d="M24 15v12l8 5M19 4h10m-5 0v6M10 16l-4-4m-2 2 5-5m29 7 4-4m-3-3 5 5"/>
+</symbol>
+<symbol id="bowl" viewBox="0 0 48 48">
+  <path d="M4 23h40c-1 10-10 17-20 17S5 33 4 23Zm11 19h18M8 23a6 6 0 0 1 4-10 8 8 0 0 1 14 2m-5 8C22 13 32 6 42 6c0 9-4 14-9 17m-4 0 7-10M11 18l5 5"/>
+</symbol>
+<symbol id="basket" viewBox="0 0 48 48">
+  <path d="M6 22l4 16q1 4 5 4h18q4 0 5-4l4-16M13 18 21 5m14 13L27 5M16 28l1 8m7-8v8m8-8-1 8"/>
+  <rect x="3" y="17" width="42" height="6" rx="3"/>
+</symbol>
+</svg>
