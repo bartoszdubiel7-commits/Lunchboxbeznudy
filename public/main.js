@@ -104,6 +104,14 @@ function secure(key) {
   }
 }
 const documents = ["regulamin", "prywatnosc", "konsument"];
+const email = filled("kontakt") ? offer.kontakt.trim() : "";
+if (/^[^\s@?&#:]+@[^\s@?&#:]+\.[^\s@?&#:]+$/.test(email)) {
+  const link = pick("#email");
+  link.textContent = email;
+  link.href = "mailto:" + email;
+  link.hidden = false;
+  pick('[data-field="kontakt"]').remove();
+}
 all("[data-field]").forEach(button => {
   const key = button.dataset.field;
   const documentLink = documents.includes(key);

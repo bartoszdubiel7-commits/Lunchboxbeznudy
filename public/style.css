@@ -162,6 +162,9 @@ li::marker {font-weight:700}
 #faq h2 {text-align:center; margin-bottom:38px}
 footer {background:#113f34; color:var(--cream); padding:52px 0}
 footer .wrap,.legal {justify-content:space-between; flex-wrap:wrap; gap:24px; font-size:14px}
+.store-contact {max-width:100%}
+#email {display:block; padding:9px 0; color:var(--peach); font-size:16px; overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:4px}
+#email:hover {color:var(--cream)}
 
 /* Podgląd i komunikaty */
 body:has(dialog[open]) {overflow:hidden}
@@ -205,6 +208,8 @@ dialog h2 {font-size:30px}
   .contents .split {grid-template-columns:53% 41%}
   .purchase {padding:60px 5%}
   footer .wrap {flex-direction:column}
+  .store-contact {text-align:center}
+  .store-contact .brand {justify-content:center}
 }
 @media (max-width:960px) {
   :root {--overlap:58px}
