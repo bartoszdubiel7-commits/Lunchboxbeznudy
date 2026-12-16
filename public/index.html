@@ -26,7 +26,7 @@
       <a href="#podglad">Podgląd</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#kup" class="btn outline"><svg><use href="img/symbols.svg#bag"/></svg>Kup teraz</a>
+    <a data-buy target="_self" class="btn outline"><svg><use href="img/symbols.svg#bag"/></svg>Kup teraz</a>
     <button class="toggle" aria-expanded="false" aria-label="Menu" aria-controls="menu"><span></span><span></span></button>
   </header>
   <div class="wrap hero" id="tresc">
@@ -35,7 +35,7 @@
       <h1>Lunchbox<br><i>bez nudy<svg viewBox="0 0 70 62" aria-hidden="true"><path d="M7 39Q13 18 21 5M24 46Q39 29 55 21M32 58Q50 53 64 54"/></svg></i></h1>
       <p>Zaplanuj posiłki do pracy i dla całego domu na 3–5 dni. Zobacz, jak z tych samych składników przygotować różne lunche i wykorzystać domowe zapasy.</p>
       <div class="actions">
-        <a href="#kup" class="btn primary"><svg><use href="img/symbols.svg#bag"/></svg>Kup teraz<svg><use href="img/symbols.svg#arrow"/></svg></a>
+        <a data-buy target="_self" class="btn primary"><svg><use href="img/symbols.svg#bag"/></svg>Kup teraz<svg><use href="img/symbols.svg#arrow"/></svg></a>
         <a class="peek" href="#podglad"><svg><use href="img/symbols.svg#book"/></svg>Zajrzyj do środka</a>
       </div>
     </div>
@@ -177,10 +177,9 @@
         <li><svg><use href="img/symbols.svg#check"/></svg>18 przepisów i 12 dodatkowych pomysłów na lunch</li>
         <li><svg><use href="img/symbols.svg#check"/></svg>7 kart pracy i plan wdrożenia na 4 tygodnie</li>
       </ul>
-      <div class="price">Cena (zł) – do uzupełnienia</div>
-      <a class="primary btn" id="checkout" href="#demo"><svg><use href="img/symbols.svg#bag"/></svg>Kup teraz<svg><use href="img/symbols.svg#arrow"/></svg></a>
-      <p id="demo">Wersja demonstracyjna. Sprzedaż jest wyłączona.</p>
-      <p data-delivery>Sposób dostarczenia PDF-u po zakupie wymaga potwierdzenia przez sprzedawcę.</p>
+      <div class="price">32,99 zł</div>
+      <a class="primary btn" id="checkout" data-buy target="_self"><svg><use href="img/symbols.svg#bag"/></svg>Kup teraz<svg><use href="img/symbols.svg#arrow"/></svg></a>
+      <p>Zakup i płatność odbywają się w serwisie Naffy.</p>
     </div>
   </section>
   <section id="faq" class="wrap section reveal">
@@ -191,7 +190,8 @@
     <details><summary>Czy dostanę gotowy jadłospis?</summary><p>W e-booku znajdziesz przykładowy tydzień i przepisy z zamiennikami. Na tej podstawie ułożysz własny plan. Poradnik nie zawiera indywidualnej diety ani wyliczeń wartości odżywczych.</p></details>
     <details><summary>W jakim formacie otrzymam produkt?</summary><p>To jeden cyfrowy plik PDF w języku polskim. Ma 68 stron w formacie A4, w tym karty pracy, które możesz wydrukować. Oferta nie obejmuje drukowanej książki.</p></details>
     <details><summary>Czy mogę czytać e-book na telefonie?</summary><p>Tak, na telefonie, tablecie lub komputerze. Wystarczy przeglądarka albo aplikacja obsługująca pliki PDF. Na mniejszym ekranie możesz powiększyć tekst i tabele.</p></details>
-    <details><summary>Jak otrzymam e-book po zakupie?</summary><p data-delivery>To wersja demonstracyjna. Zakup jest wyłączony, a sposób dostarczenia PDF-u po płatności wymaga potwierdzenia przez sprzedawcę.</p></details>
+    <details><summary>Jak kupić e-book?</summary><p>Kliknij „Kup teraz”, aby przejść na stronę „Lunchbox bez nudy” w serwisie Naffy. Tam sprawdzisz szczegóły oferty i dokończysz zakup.</p></details>
+    <details id="delivery" hidden><summary>Jak otrzymam e-book po zakupie?</summary><p></p></details>
   </section>
 </main>
 <footer>
@@ -200,12 +200,12 @@
       <a class="brand" href="#start"><img src="img/logo.svg" alt="" width="44" height="43">Lunchbox <i>bez nudy</i></a>
       <a id="email" hidden></a>
     </div>
-    <div class="legal">
-      <button data-field="sprzedawca">Dane sprzedawcy</button>
-      <button data-field="kontakt">Kontakt</button>
-      <button data-field="regulamin">Regulamin sklepu</button>
-      <button data-field="prywatnosc">Polityka prywatności</button>
-      <button data-field="konsument">Prawa konsumenta</button>
+    <div class="legal" hidden>
+      <button hidden data-field="sprzedawca">Dane sprzedawcy</button>
+      <button hidden data-field="kontakt">Kontakt</button>
+      <button hidden data-field="regulamin">Regulamin sklepu</button>
+      <button hidden data-field="prywatnosc">Polityka prywatności</button>
+      <button hidden data-field="konsument">Prawa konsumenta</button>
     </div>
   </div>
 </footer>

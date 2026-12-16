@@ -4,17 +4,18 @@ Polska strona sprzedażowa jednego e-booka. Działa na statycznym hostingu bez f
 
 ## Podgląd lokalny
 
-Z katalogu projektu uruchom `python3 -m http.server 3000 --directory public`. Otwórz w przeglądarce adres serwera na porcie 3000. Polecenie `node check.mjs` sprawdza typy plików, obecność PDF-u i kompletność konfiguracji przy włączonej sprzedaży. Użyj Node.js 20 lub nowszego.
+Z katalogu projektu uruchom `python3 -m http.server 3000 --directory public`. Otwórz w przeglądarce adres serwera na porcie 3000. Polecenie `node check.mjs` sprawdza typy plików, obecność PDF-u i podstawowe ustawienia oferty. Użyj Node.js 20 lub nowszego.
 
 ## Sprzedaż
 
-Domyślnie działa demo. Górne przyciski „Kup teraz” prowadzą do oferty, a ostatni otwiera komunikat. Nie powstają zamówienia.
+Każdy przycisk „Kup teraz” otwiera tę samą ofertę Naffy w bieżącej karcie. Wszystkie przyciski mają atrybut `data-buy`. Koszyk, płatności i dostawę obsługuje platforma zewnętrzna.
 
-1. W Naffy lub Easycart utwórz produkt cyfrowy, ustaw końcową cenę w PLN i skonfiguruj płatność oraz automatyczne udostępnianie po opłaceniu. **Pełny PDF wgraj wyłącznie jako chroniony produkt na platformie.** Upewnij się, że klient bez opłaconego zamówienia nie może go pobrać.
-2. W `public/oferta.js` wklej publiczny adres HTTPS koszyka w cudzysłowie w polu `koszyk`. W polu `cena` wpisz kwotę jako liczbę, a w `dostawa` wpisz potwierdzony opis otrzymania pliku. Opis będzie widoczny w ofercie i FAQ. Plik konfiguracyjny jest publiczny. Nie zapisuj w nim sekretów ani odnośnika do pliku produktu.
-3. Uzupełnij teksty `sprzedawca` i `kontakt` oraz pełne publiczne adresy HTTPS do dokumentów w polach `regulamin`, `prywatnosc` i `konsument`. Dopasuj je do warunków faktycznej sprzedaży i zweryfikuj wymagane informacje dla polskich konsumentów.
-4. Po weryfikacji zmień `sprzedaz` na `true`. Wszystkie przyciski „Kup teraz” otworzą wtedy koszyk. Uruchom `node check.mjs`. Sprawdź zgodność ceny, sprzedawcy, warunków, płatności i dostępu do pliku w trybie testowym dostawcy przed przyjęciem zamówień. Kontrola plików nie sprawdza działania usług zewnętrznych.
-5. Po zmianach opublikuj ponownie. Aby wyłączyć przekierowania, ustaw `sprzedaz` na `false` i ponów publikację. Wyłączenie linków na stronie nie wyłącza koszyka u dostawcy.
+- Adres produktu zmieniaj wyłącznie w polu `koszyk` w `public/oferta.js`. Używaj publicznego linku HTTPS do produktu, bez danych logowania.
+- Wartość `cena` powinna odpowiadać końcowej cenie w Naffy. Wpisz kwotę jako liczbę z kropką dziesiętną. Przy zmianie ceny zaktualizuj też tekst w elemencie `.price` w `public/index.html`, widoczny przed uruchomieniem JavaScriptu.
+- W polu `kontakt` jest adres obsługi klienta. Pola `sprzedawca` i `dostawa` przyjmują tekst, a `regulamin`, `prywatnosc` i `konsument` publiczne adresy HTTPS. Puste pola są ukryte. Zweryfikuj dane sprzedawcy, prawa konsumenta, warunki sprzedaży i zasady przetwarzania danych w całym procesie zakupowym.
+- **Pełny PDF umieść wyłącznie jako chroniony produkt na platformie.** Nie zapisuj w projekcie sekretów ani odnośnika do pliku. Zmiany na stronie nie aktualizują ustawień Naffy.
+
+Sprawdź w Naffy cenę, płatność oraz dostęp do pliku po zakupie. Kontrola plików nie sprawdza działania usług zewnętrznych.
 
 ## Publikacja
 

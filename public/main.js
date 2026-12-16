@@ -103,6 +103,14 @@ function secure(key) {
     return false;
   }
 }
+if (secure("koszyk")) {
+  all("a[data-buy]").forEach(link => { link.href = offer.koszyk; });
+}
+if (Number.isFinite(offer.cena) && offer.cena > 0) {
+  const price = offer.cena.toLocaleString("pl-PL", {style: "currency", currency: "PLN"});
+  all(".price").forEach(element => { element.textContent = price; });
+}
+
 const documents = ["regulamin", "prywatnosc", "konsument"];
 const email = filled("kontakt") ? offer.kontakt.trim() : "";
 if (/^[^\s@?&#:]+@[^\s@?&#:]+\.[^\s@?&#:]+$/.test(email)) {
@@ -120,28 +128,16 @@ all("[data-field]").forEach(button => {
     link.href = offer[key];
     link.textContent = button.textContent;
     button.replaceWith(link);
-  } else {
-    button.addEventListener("click", () => {
-      message(button.textContent, !documentLink && filled(key) ? offer[key] :
-        "Wersja demonstracyjna. Sprzedawca uzupełni te informacje przed rozpoczęciem sprzedaży.");
-    });
+  } else if (!documentLink && filled(key)) {
+    button.hidden = false;
+    button.addEventListener("click", () => message(button.textContent, offer[key]));
   }
 });
-const priced = Number.isFinite(offer.cena) && offer.cena > 0;
-if (priced) {
-  pick(".price").textContent = offer.cena.toLocaleString("pl-PL", {style:"currency", currency:"PLN"});
-}
-const checkout = pick("#checkout");
-if (offer.sprzedaz === true && priced && secure("koszyk") &&
-    documents.every(secure) && ["kontakt","sprzedawca","dostawa"].every(filled)) {
-  all('a[href="#kup"], #checkout').forEach(link => { link.href = offer.koszyk; });
-  pick("#demo").hidden = true;
-  all("[data-delivery]").forEach(element => { element.textContent = offer.dostawa; });
-} else {
-  checkout.addEventListener("click", event => {
-    event.preventDefault();
-    message("Wersja demonstracyjna", "Sprzedaż e-booka nie jest jeszcze dostępna. Nie złożono zamówienia ani nie pobrano żadnej opłaty.");
-  });
+pick(".legal").hidden = !pick(".legal :not([hidden])");
+
+if (filled("dostawa")) {
+  pick("#delivery p").textContent = offer.dostawa;
+  pick("#delivery").hidden = false;
 }
 
 if ("IntersectionObserver" in window) {

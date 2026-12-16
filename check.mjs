@@ -22,14 +22,21 @@ await check("public");
 const context = {window:{}};
 runInNewContext(await readFile("public/oferta.js","utf8"),context);
 const offer = context.window.oferta;
-if (offer.sprzedaz) {
-  for (const key of ["koszyk","regulamin","prywatnosc","konsument"]) {
-    const url = new URL(offer[key]);
-    if (url.protocol !== "https:" || url.username || url.password) throw Error(key);
-  }
-  for (const key of ["kontakt","sprzedawca","dostawa"]) {
-    if (!offer[key].trim()) throw Error(key);
-  }
-  if (!Number.isFinite(offer.cena) || offer.cena <= 0) throw Error("cena");
+for (const key of ["koszyk", "regulamin", "prywatnosc", "konsument"]) {
+  if (key !== "koszyk" && !offer[key]) continue;
+  const url = new URL(offer[key]);
+  if (url.protocol !== "https:" || url.username || url.password) throw Error(key);
 }
-console.log("Katalog public sprawdzony.", offer.sprzedaz ? "Tryb sprzedaży." : "Tryb demonstracyjny.");
+if (!Number.isFinite(offer.cena) || offer.cena <= 0) throw Error("cena");
+if (!offer.kontakt.trim()) throw Error("kontakt");
+
+const html = await readFile("public/index.html", "utf8");
+const price = offer.cena.toLocaleString("pl-PL", {style: "currency", currency: "PLN"});
+if (!html.includes(`<div class="price">${price}</div>`)) {
+  throw Error("Cena w index.html różni się od ceny w oferta.js.");
+}
+const buttons = html.match(/<a [^>]*data-buy[^>]*>/g) ?? [];
+if (buttons.length !== 3 || buttons.some(tag => !tag.includes('target="_self"'))) {
+  throw Error("Sprawdź przyciski zakupu w nagłówku, wstępie i ofercie.");
+}
+console.log("Pliki strony i konfiguracja oferty sprawdzone.");
